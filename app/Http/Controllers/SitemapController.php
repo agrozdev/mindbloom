@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Event;
 use App\Models\Post;
+use App\Models\PostCategory;
 use App\Models\Service;
 use Illuminate\Http\Response;
 
@@ -48,7 +49,18 @@ class SitemapController extends Controller
             ];
         }
 
-        // Blog category listing pages are noindex (thin) — deliberately omitted.
+        // Category listings are noindex (thin) unless they have an intro;
+        // only those real landing pages go in the sitemap.
+        foreach (PostCategory::all() as $category) {
+            if ($category->hasIntro()) {
+                $urls[] = [
+                    'loc' => route('blog.category', $category),
+                    'lastmod' => $category->updated_at,
+                    'changefreq' => 'monthly',
+                    'priority' => '0.7',
+                ];
+            }
+        }
 
         Post::published()->with('category')->get()
             ->filter(fn (Post $post) => $post->category !== null)

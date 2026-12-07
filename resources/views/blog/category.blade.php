@@ -1,16 +1,26 @@
 @extends('layouts.app')
 
 @section('title', $activeCategory->name)
-@section('meta_title', $activeCategory->name . ' — приказки с поука | MindBloom')
+@section('meta_title', $activeCategory->meta_title ?: ($activeCategory->name . ' — приказки с поука | MindBloom'))
 
 {{-- meta_description is a real, admin-editable field on post_categories now
      (Filament > Post Categories). Falls back to a generic sentence only for
      a brand-new category that hasn't had one filled in yet. --}}
 @section('meta_description', $activeCategory->meta_description
     ?? ('Вдъхновяващи истории и статии от практиката на MindBloom в категория ' . $activeCategory->name . '.'))
-{{-- Thin listing page: keep it out of the index but let Google follow through
-     to the articles. Revisit once each category gets a unique intro (H-3 / C1). --}}
-@section('meta_robots', 'noindex, follow')
+{{-- A category with an intro is a real landing page and is indexed (first page
+     only). Without one it is a thin listing: kept out of the index, but Google
+     still follows through to the stories. --}}
+@php($isLanding = $activeCategory->hasIntro() && $posts->currentPage() === 1)
+@section('meta_robots', $isLanding ? 'index, follow' : 'noindex, follow')
+
+@push('styles')
+  <style>
+    .mad-category-intro h2 { font-size: 1.6rem; line-height: 1.35; margin: 1.75rem 0 .75rem; }
+    .mad-category-intro ul { list-style: disc; padding-left: 1.4rem; margin: 0 0 1.25rem; }
+    .mad-category-intro ul li { margin-bottom: .35rem; }
+  </style>
+@endpush
 
 @push('schema')
   @include('partials.schema-breadcrumb', ['items' => [
@@ -36,6 +46,20 @@
     <div class="container">
       <div class="row">
         <div class="col-lg-8">
+          @if ($isLanding)
+            <div class="mad-text-medium mad-category-intro content-element-6">
+              {!! $activeCategory->intro !!}
+              @php($siblings = $activeCategory->siblings())
+              @if ($siblings->isNotEmpty())
+                <p>Същата поредица за други възрасти:
+                  @foreach ($siblings as $sibling)
+                    <a href="{{ route('blog.category', $sibling) }}">{{ $sibling->name }}</a>@if (! $loop->last), @endif
+                  @endforeach
+                </p>
+              @endif
+            </div>
+            <h2 class="mad-title content-element-4" style="font-size:2rem;">Приказките в поредицата</h2>
+          @endif
           <div class="mad-entities mad-text-medium with-date type-2">
             @foreach ($posts as $post)
               <div class="mad-col">
