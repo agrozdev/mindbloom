@@ -137,6 +137,9 @@
               <li><a href="{{ route('services.show', $other) }}">{{ $other->title }}</a></li>
             @endforeach
           </ul>
+          <p class="content-element-4">
+            Как работим: <a href="{{ route('fairy-tale-therapy') }}">терапия с приказки — какво е и как помага</a>.
+          </p>
           <a href="{{ route('contact') }}" class="btn btn-big content-element-4">Запази своето място</a>
         </div>
       </div>

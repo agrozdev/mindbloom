@@ -22,6 +22,11 @@ class PageController extends Controller
         return view('about');
     }
 
+    public function fairyTaleTherapy()
+    {
+        return view('terapiya-s-prikazki');
+    }
+
     public function privacyPolicy()
     {
         return view('legal.privacy');

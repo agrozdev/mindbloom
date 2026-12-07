@@ -17,6 +17,7 @@ class SitemapController extends Controller
         $static = [
             ['home', 'weekly', '1.0'],
             ['about', 'monthly', '0.8'],
+            ['fairy-tale-therapy', 'monthly', '0.9'],
             ['services.index', 'monthly', '0.9'],
             ['events.index', 'weekly', '0.7'],
             ['blog.index', 'weekly', '0.7'],

@@ -23,6 +23,14 @@
 
   <div class="mad-content no-pd">
     <div class="container-fluid">
+      <div class="mad-section" style="padding-bottom:0;">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 mad-text-medium text-center">
+            <p>Във всички формати работим с <a href="{{ route('fairy-tale-therapy') }}">терапия с приказки</a> —
+              индивидуално, в група или в уъркшоп, във Варна и онлайн.</p>
+          </div>
+        </div>
+      </div>
       <div class="mad-section">
         <div class="mad-icon-boxes grid-type item-col-4">
           @foreach ($services as $service)
