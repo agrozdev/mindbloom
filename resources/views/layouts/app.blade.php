@@ -113,7 +113,7 @@
   <link rel="stylesheet" href="{{ asset('vendors/arcticmodal/jquery.arcticmodal-0.3.css') }}" />
   <link rel="stylesheet" href="{{ asset('css/fontawesome-all.min.css') }}" />
   <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}" />
-  <link rel="stylesheet" href="{{ asset('css/style.css') }}" />
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ filemtime(public_path('css/style.css')) }}" />
   <link rel="stylesheet" href="{{ asset('css/responsive.css') }}" />
   {{-- Red theme override, colors from the MindBloom logo. Remove this line to revert to the original blue theme. --}}
   <link rel="stylesheet" href="{{ asset('css/theme-red.css') }}" />

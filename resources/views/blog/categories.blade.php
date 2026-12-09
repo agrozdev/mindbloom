@@ -26,7 +26,7 @@
         </div>
       </div>
       <div class="mad-section">
-        <div class="mad-icon-boxes grid-type item-col-4">
+        <div class="mad-icon-boxes grid-type compact item-col-5">
           @foreach ($categories as $category)
             <div class="mad-col">
               <a href="{{ route('blog.category', $category) }}" class="mad-icon-box">

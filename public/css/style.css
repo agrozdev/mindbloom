@@ -5388,6 +5388,29 @@ table.mad-table--vertical tr th {
     min-height: 26.5rem;
 }
 
+/* Compact grid (story categories on /blog) */
+
+.mad-icon-boxes.grid-type.compact .mad-icon-box {
+    min-height: 13rem;
+    height: 100%;
+    padding: 1.5rem 1.25rem 3.5rem;
+    background-size: 7rem 7rem;
+}
+
+.mad-icon-boxes.grid-type.compact .mad-icon-box .mad-icon-box-title {
+    font-size: 1.375rem;
+    line-height: 1.875rem;
+}
+
+.mad-icon-boxes.grid-type.compact .mad-icon-box p {
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+}
+
+.mad-icon-boxes.grid-type.compact .mad-icon-box p:not(:last-child) {
+    margin-bottom: 1rem;
+}
+
 .mad-icon-boxes.grid-type .mad-icon-box .back-side {
     position: absolute;
     top: 0;
